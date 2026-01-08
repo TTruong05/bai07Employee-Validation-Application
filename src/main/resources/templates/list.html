@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách nhân viên</title>
+</head>
+<body>
+<h1>Danh sách nhân viên</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Lương</th>
+        <th>Email</th>
+        <th>Chức vụ</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.salary}"></td>
+        <td th:text="${emp.email}"></td>
+        <td th:text="${emp.position}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<!-- Nút chuyển trang -->
+<div class="pagination">
+    <button th:if="${currentPage > 1}"
+            th:onclick="'location.href=\'/employees?page=' + (${currentPage} - 1) + '\';'">
+        Trang trước
+    </button>
+
+    <span>Trang <span th:text="${currentPage}"></span> / <span th:text="${totalPages}"></span></span>
+
+    <button th:if="${currentPage < totalPages}"
+            th:onclick="'location.href=\'/employees?page=' + (${currentPage} + 1) + '\';'">
+        Trang sau
+    </button>
+</div>
+
+<!-- Link thêm nhân viên -->
+<p>
+    <a th:href="@{/employees/new}">+ Thêm nhân viên mới</a>
+</p>
+</body>
+</html>

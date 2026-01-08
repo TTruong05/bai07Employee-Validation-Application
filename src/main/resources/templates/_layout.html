@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Validation</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .error { color: red; font-size: 0.9em; }
+        input { display: block; margin-bottom: 5px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #000; padding: 5px; text-align: left; }
+        .pagination { margin-top: 10px; }
+        .pagination button { margin-right: 5px; }
+    </style>
+</head>
+<body>
+<header>
+    <nav>
+        <a th:href="@{/employees}">Danh sách nhân viên</a> |
+        <a th:href="@{/employees/new}">Thêm nhân viên</a>
+    </nav>
+</header>
+
+<main>
+    <div th:insert="~{::body}"></div>
+</main>
+
+<footer>
+    <p>© 2026 Employee Validation</p>
+</footer>
+
+</body>
+</html>
